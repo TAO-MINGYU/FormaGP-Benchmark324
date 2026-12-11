@@ -1,0 +1,12 @@
+{
+  "node": "node2",
+  "job": "69269",
+  "runtime": "${ARCHIVE_ROOT}/mysr-r9-uniform324-1011",
+  "core": "${ARCHIVE_ROOT}/MySRCore.jl",
+  "frontend": "${ARCHIVE_ROOT}/__init__.py",
+  "python": "3.11.15",
+  "julia": "1.10.3",
+  "julia_threads": 1,
+  "data": "${ARCHIVE_ROOT}/data",
+  "core_archive_sha256": "2de68382a1fe8e11cdc7571f59b57e8dfd623fb4ec3ce9783c4abc507c7fdbaf"
+}

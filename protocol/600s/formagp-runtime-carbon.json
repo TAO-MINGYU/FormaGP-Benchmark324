@@ -1,0 +1,17 @@
+{
+  "prefix": "${ARCHIVE_ROOT}/mysr_0_3_1",
+  "paper_version": "FormaGP 0.1.0",
+  "runtime_version": "0.3.1",
+  "frontend_commit": "4c8485246fb9357f8ce7f177a7705b51740803c9",
+  "frontend_wheel_sha256": "0d1ede94b3c2f78a7682f6295b272236ad41c318d799e96c272c84e735efa4d3",
+  "core_commit": "91b0955170ab3e384bbd06e2ff95029bdbdf63c8",
+  "verified_wheel_files": 170,
+  "verified_core_files": 111,
+  "node": "carbon",
+  "frontend_path": "${ARCHIVE_ROOT}/__init__.py",
+  "core_path": "${ARCHIVE_ROOT}/MySRCore.jl",
+  "core_version": "0.3.1",
+  "python": "3.11.15",
+  "julia": "1.10.3",
+  "julia_threads": 1
+}

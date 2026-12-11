@@ -1,0 +1,13 @@
+search_budget_seconds,method,formula_recovered,formula_denominator,formula_undecided,tasks_recovered_at_least_once,tasks_recovered_all_ten,invalid_or_missing_test_predictions,selected_nrmse_le_0_1,prediction_denominator,external_search_timeout,scalar_fits,formagp_source,formagp_prediction_win,formagp_prediction_tie,formagp_prediction_loss,formagp_recovery_first_win,formagp_recovery_first_tie,formagp_recovery_first_loss
+300,FormaGP,2222,3100,0,240,210,24,2721,3240,3670,3670,FormaGP 0.1.0 frozen configuration,,,,,,
+300,PySR,1884,3100,0,223,141,42,2501,3240,3316,3670,FormaGP 0.1.0 frozen configuration,120,186,18,134,175,15
+300,Operon,1946,3100,0,212,166,112,1737,3240,18,3670,FormaGP 0.1.0 frozen configuration,219,91,14,116,192,16
+300,DSR,836,3100,0,122,55,69,1470,3240,3159,3670,FormaGP 0.1.0 frozen configuration,240,74,10,243,73,8
+600,FormaGP,2300,3100,0,244,215,23,2783,3240,3670,3670,FormaGP 0.1.0 frozen configuration,,,,,,
+600,PySR,1909,3100,0,227,142,53,2517,3240,3416,3670,FormaGP 0.1.0 frozen configuration,126,186,12,140,172,12
+600,Operon,2012,3100,0,223,159,126,1793,3240,83,3670,FormaGP 0.1.0 frozen configuration,222,94,8,125,186,13
+600,DSR,1022,3100,0,137,74,62,1590,3240,2998,3670,FormaGP 0.1.0 frozen configuration,224,93,7,222,95,7
+900,FormaGP,2327,3100,0,245,218,21,2819,3240,3670,3670,Round 9 development snapshot,,,,,,
+900,PySR,2045,3100,0,231,171,57,2630,3240,3194,3670,Round 9 development snapshot,102,210,12,110,202,12
+900,Operon,2079,3100,0,225,186,132,1807,3240,0,3670,Round 9 development snapshot,226,90,8,104,208,12
+900,DSR,1134,3100,0,143,91,60,1680,3240,2869,3670,Round 9 development snapshot,212,106,6,206,111,7

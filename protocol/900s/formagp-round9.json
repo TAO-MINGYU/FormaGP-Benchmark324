@@ -1,0 +1,190 @@
+{
+  "prepared_at_utc": "2026-12-04T00:39:28.659676+00:00",
+  "variant": "round9_generalized",
+  "core_archive": "source/core-380-round9-generalized.tar",
+  "core_sha256": "2de68382a1fe8e11cdc7571f59b57e8dfd623fb4ec3ce9783c4abc507c7fdbaf",
+  "frontend_commit": "55bca92868c28d89a4e9fe6f63fbb47fcc81afdd",
+  "frontend_archive_sha256": "a85688dad76286b5d6ec10f622dd078a3b91eeb2d18eba4fb12e3f6d8477dfa7",
+  "frontend_wheel_sha256": "fe33e70cf40b7fa94c587c07f0944389414e680b27f35945660d17e7fd8f1c09",
+  "protocol_sha256": "7d1b2edc2cb7efd738ee76636c781789c98ebc3a7490269c2ae5ccfdd91fbb2b",
+  "request_sha256": "780a9aedad2db33a9a1de993f40289873747f8c630447307e7851ecb1c11b069",
+  "launcher_sha256": "6a8290a7b9defdb5fc27d57540e11a39cae367b6741feda8a99c4624f96f7aff",
+  "worker_entry_sha256": "981441c81591bd0564d998c71b04e00b4f5de6c1409b0fa9a1417f4de265335f",
+  "task_count": 324,
+  "scalar_fits": 3670,
+  "seed_list": [
+    860,
+    4426,
+    5390,
+    14423,
+    15795,
+    16850,
+    21962,
+    23654,
+    28020,
+    29910
+  ],
+  "scientific_fit_budget_seconds": 900,
+  "protocol": {
+    "schema_version": "fair-external-comparison-v2",
+    "protocol_id": "common-cpu-train-scale-v2",
+    "scope": "All originally registered six-external tasks, variants, tracks and ten seeds. New complete run; never merge scientific scores from v1.",
+    "budget_unit": "one scalar target, including each ODE derivative component",
+    "tracks": {
+      "constrained_resource": {
+        "search_seconds": 120,
+        "evaluations": null,
+        "memory_gib": null
+      },
+      "capability_ceiling": {
+        "search_seconds": 900,
+        "evaluations": null,
+        "memory_gib": null
+      }
+    },
+    "hardware": {
+      "node": "carbon",
+      "threads_per_fit": 1,
+      "physical_core_per_fit": true,
+      "pool_workers": 128,
+      "slurm_time": "UNLIMITED",
+      "slurm_memory": 0
+    },
+    "clock": "Data-dependent fitting/optimization/decoding is search. Imports and synthetic compilation warmup are separate; exports and held-out scoring are separate and measured. Native evaluation counts are descriptive, never equalized across algorithms.",
+    "preprocessing": "train_max_abs_multiplicative_no_center_v1; angular radian columns retain scale1; inverse transform predictions and expression text; no validation/test statistics",
+    "selection": "minimum validation MSE, then native complexity, then expression text; load test only after freezing selection; retain invalid outcomes",
+    "common_requested_vocabulary": [
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "sin",
+      "cos",
+      "exp",
+      "log",
+      "sqrt",
+      "constant",
+      "input"
+    ],
+    "operator_scope": "Native-method comparison under common compute, not an identical-grammar experiment. Document protected versus ordinary operators, AI-Feynman's fixed grammar, and pretrained TF4SR grammar separately.",
+    "methods": {
+      "pysr": {
+        "precision": 64,
+        "populations": 31,
+        "population_size": 27,
+        "maxsize": 30,
+        "numeric_export": "native CSV operation order, no symbolic rewriting"
+      },
+      "operon": {
+        "population_size": 1000,
+        "optimizer_iterations": 10,
+        "optimizer": "lm",
+        "objectives": [
+          "mse",
+          "length"
+        ],
+        "native_scalar": "installed build; record actual dtype; train scaling avoids physical-unit overflow"
+      },
+      "dsr": {
+        "batch_size": 100,
+        "protected": false,
+        "function_set": [
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "sin",
+          "cos",
+          "exp",
+          "log",
+          "sqrt",
+          "const"
+        ],
+        "gp_meld": false
+      },
+      "gplearn": {
+        "population_size": 1000,
+        "metric": "mse",
+        "exp": "ordinary NumPy exp via native make_function",
+        "protected_native": [
+          "div",
+          "log",
+          "sqrt"
+        ]
+      },
+      "ai_feynman_2": {
+        "BF_ops_file_type": "14ops.txt",
+        "polyfit_deg": 3,
+        "NN_epochs": 100,
+        "test_percentage": 0,
+        "gradient_guard": "scaled float64 for degenerate gradients; regular native path unchanged"
+      },
+      "tf4sr": {
+        "decode": "single greedy with valid input-variable and tree-completion mask",
+        "max_tokens": 30,
+        "constants": "shared positive C matching native symbol assumptions; train-only max_nfev200",
+        "pretrained": true,
+        "overlap": "unknown; separate pretrained stratum; no unseen-formula claim"
+      },
+      "mysr": {
+        "execution": "later, same frozen data/scales/seed/track/one physical CPU and validation-only selection",
+        "precision": 64,
+        "evaluation_limit": null,
+        "problem_unit": "scalar target; independent ODE components",
+        "priors": "no reference equation, held-out data or task-specific tuning; document algorithm features and training provenance"
+      }
+    },
+    "not_applicable": "Preserve the original method registry and documented dimensional/input requirements; never exclude a task because its fitted model failed.",
+    "failure_metrics": {
+      "raw_error": "null for invalid/no-model outputs",
+      "primary": "prediction coverage and fixed-threshold NRMSE attainment over all registered applicable fits",
+      "nrmse_thresholds": [
+        1e-06,
+        0.0001,
+        0.01,
+        0.1,
+        1,
+        10
+      ],
+      "conditional_error": "supplement with denominator; do not silently drop failures"
+    },
+    "prior_results": "Retained unchanged as v1; no selection of the best test outcome across epochs or retries."
+  },
+  "cpus_per_fit": 1,
+  "memory_mib_per_condor_job": 2560,
+  "startup_cap_seconds": 600,
+  "node02_conda_env_name": "mysr-r9",
+  "julia_version": "1.10.3",
+  "aggregation": "One vote per ODE system, averaging component NRMSE per seed",
+  "platform": "Carbon Slurm node2",
+  "concurrent_fits": 240,
+  "requested_physical_cores": 241,
+  "requested_memory_gib": 620,
+  "reused_indices": [
+    1,
+    2
+  ],
+  "assigned_indices": 3668,
+  "parked_condor_clusters": [
+    3899100,
+    3899112
+  ],
+  "carbon_env": "${ARCHIVE_ROOT}/env_mysr_r9",
+  "run_files_sha256": {
+    "indices.txt": "86bc0533089f96f0b9f0944ddaa602e6f8c3651c4cb4aadc323c2c1c7a11ff6d",
+    "runtime.sh": "0843ed2df9182509af3fc1d1e1c8d20756a836fdf46d82db6cb467048f53d15e",
+    "stage.sbatch": "13f2081d95103daad23a860dab77962dbc85f0bdf9bab5ec2569aad6da5b0719",
+    "run.sbatch": "f3d8709ffb2d5f06e39d99a2cb08102cc3cfb8b352d093ff05ab6b3fae49d3e4",
+    "dispatch.py": "acbcda1af60044150963aec98367f54d88ab8d1ad47295b18833346d899c3e4f",
+    "repair-runtime.sbatch": "05724682a8b0572750d50314bf93430fdd5ee57953a9d30172e3ab4889e24653"
+  },
+  "initial_run_files_sha256": {
+    "indices.txt": "86bc0533089f96f0b9f0944ddaa602e6f8c3651c4cb4aadc323c2c1c7a11ff6d",
+    "runtime.sh": "0843ed2df9182509af3fc1d1e1c8d20756a836fdf46d82db6cb467048f53d15e",
+    "stage.sbatch": "13f2081d95103daad23a860dab77962dbc85f0bdf9bab5ec2569aad6da5b0719",
+    "run.sbatch": "f3d8709ffb2d5f06e39d99a2cb08102cc3cfb8b352d093ff05ab6b3fae49d3e4",
+    "dispatch.py": "d881e99b1c7b6fa52c49149688c2806f3ddab147c77a50b07a8819473a7077c7"
+  },
+  "benchmark_harness_psutil": "7.2.2",
+  "initial_dispatch_job": 69270
+}

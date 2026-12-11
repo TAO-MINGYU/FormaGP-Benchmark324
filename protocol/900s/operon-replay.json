@@ -1,0 +1,49 @@
+{
+  "population": "Frozen uniform 324, 367 scalar targets",
+  "frozen_study": "${ARCHIVE_ROOT}/study.json",
+  "requests_sha256": "06b6dcdedf51b134cce18573b40e36b24caed1593e441a631cd1740b24fa563a",
+  "native_float64_build": "${ARCHIVE_ROOT}/native-float64.tar.gz",
+  "native_float64_build_sha256": "6c6852abdbe9daca97d1a8736bf673b71d4386298e409da9819212e92771570e",
+  "same_frozen_native_adapter": true,
+  "historical_protocol_sha256": "7d1b2edc2cb7efd738ee76636c781789c98ebc3a7490269c2ae5ccfdd91fbb2b",
+  "seeds": [
+    860,
+    4426,
+    5390,
+    14423,
+    15795,
+    16850,
+    21962,
+    23654,
+    28020,
+    29910
+  ],
+  "search_seconds": 900,
+  "slots": 3670,
+  "nodes": {
+    "node1": {
+      "logical_cpus": 512,
+      "physical_workers": 255,
+      "slots": 1275,
+      "request_sha256": "ea45c4f612208812c6c00ae08d119ee640cee22a32adadd5b44155422fb48d6c"
+    },
+    "node2": {
+      "logical_cpus": 512,
+      "physical_workers": 255,
+      "slots": 1275,
+      "request_sha256": "471ae59d7eaba58dad4937db2125e99f1a8c0d3a809efd32c6692f6bcc47b52b"
+    },
+    "carbon": {
+      "logical_cpus": 450,
+      "physical_workers": 224,
+      "slots": 1120,
+      "request_sha256": "22e4a814b6a4b05c940490a7659dcbf64fa337cefd5d34671fd2cbf35a45cf07"
+    }
+  },
+  "timing": "Native search budget with the frozen B7 supervisor, recording search, startup and terminal elapsed separately.",
+  "comparison": "Precision-matched comparison of solver configurations. Historical and new host placement, concurrency and binary identity are retained.",
+  "threads_per_fit": 1,
+  "physical_cores_per_fit": 1,
+  "schedule": "Three independent single-node Slurm allocations",
+  "reused_local_staging_job": 72856
+}

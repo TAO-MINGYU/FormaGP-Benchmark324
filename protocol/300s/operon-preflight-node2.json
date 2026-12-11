@@ -1,0 +1,7 @@
+{
+  "native_dtype": "float64",
+  "native_sha256": "002e6dc192055937f935602902587f0da1015d81d435f28e56b6b49695ae7922",
+  "native_path": "${ARCHIVE_ROOT}/pyoperon.cpython-311-x86_64-linux-gnu.so",
+  "numpy_version": "2.2.6",
+  "psutil_version": "7.2.2"
+}
